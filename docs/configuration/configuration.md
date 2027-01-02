@@ -1891,7 +1891,6 @@ Available meta labels:
 * `__meta_dockerswarm_network_ingress`: whether the network is ingress
 * `__meta_dockerswarm_network_internal`: whether the network is internal
 * `__meta_dockerswarm_network_label_<labelname>`: each label of the network, with any unsupported characters converted to an underscore
-* `__meta_dockerswarm_network_label`: each label of the network, with any unsupported characters converted to an underscore
 * `__meta_dockerswarm_network_scope`: the scope of the network
 * `__meta_dockerswarm_node_id`: the ID of the node
 * `__meta_dockerswarm_node_hostname`: the hostname of the node
@@ -3510,7 +3509,7 @@ The following meta labels are available on targets during [relabeling](#relabel_
 * `__meta_eureka_app_instance_country_id`: the country ID of the app instance
 * `__meta_eureka_app_instance_metadata_<metadataname>`: app instance metadata
 * `__meta_eureka_app_instance_datacenterinfo_name`: the datacenter name of the app instance
-* `__meta_eureka_app_instance_datacenterinfo_<metadataname>`: the datacenter metadata
+* `__meta_eureka_app_instance_datacenterinfo_metadata_<metadataname>`: the datacenter metadata
 
 See below for the configuration options for Eureka discovery:
 
