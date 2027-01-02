@@ -466,7 +466,7 @@ func (c *Config) UnmarshalYAML(unmarshal func(any) error) error {
 		}
 		// Skip empty names, we fill their name with their config hash in remote write code.
 		if _, ok := rwNames[rwcfg.Name]; ok && rwcfg.Name != "" {
-			return fmt.Errorf("found multiple remote write configs with job name %q", rwcfg.Name)
+			return fmt.Errorf("found multiple remote write configs with name %q", rwcfg.Name)
 		}
 		if err := rwcfg.Validate(c.GlobalConfig.MetricNameValidationScheme); err != nil {
 			return err
@@ -480,7 +480,7 @@ func (c *Config) UnmarshalYAML(unmarshal func(any) error) error {
 		}
 		// Skip empty names, we fill their name with their config hash in remote read code.
 		if _, ok := rrNames[rrcfg.Name]; ok && rrcfg.Name != "" {
-			return fmt.Errorf("found multiple remote read configs with job name %q", rrcfg.Name)
+			return fmt.Errorf("found multiple remote read configs with name %q", rrcfg.Name)
 		}
 		rrNames[rrcfg.Name] = struct{}{}
 	}
@@ -1276,7 +1276,7 @@ func (t *TracingClientType) UnmarshalYAML(unmarshal func(any) error) error {
 	}
 
 	if *t != TracingClientHTTP && *t != TracingClientGRPC {
-		return fmt.Errorf("expected tracing client type to be to be %s or %s, but got %s",
+		return fmt.Errorf("expected tracing client type to be %s or %s, but got %s",
 			TracingClientHTTP, TracingClientGRPC, *t,
 		)
 	}

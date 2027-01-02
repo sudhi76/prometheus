@@ -2652,7 +2652,7 @@ var expectedErrors = []struct {
 	},
 	{
 		filename: "remote_write_dup.bad.yml",
-		errMsg:   `found multiple remote write configs with job name "queue1"`,
+		errMsg:   `found multiple remote write configs with name "queue1"`,
 	},
 	{
 		filename: "remote_write_queue_max_samples_per_send_zero.bad.yml",
@@ -2684,7 +2684,7 @@ var expectedErrors = []struct {
 	},
 	{
 		filename: "remote_read_dup.bad.yml",
-		errMsg:   `found multiple remote read configs with job name "queue1"`,
+		errMsg:   `found multiple remote read configs with name "queue1"`,
 	},
 	{
 		filename: "ec2_filters_empty_values.bad.yml",
@@ -2865,6 +2865,10 @@ var expectedErrors = []struct {
 	{
 		filename: "tracing_invalid_compression.bad.yml",
 		errMsg:   "invalid compression type foo provided, valid options: gzip",
+	},
+	{
+		filename: "tracing_invalid_client_type.bad.yml",
+		errMsg:   "expected tracing client type to be http or grpc, but got foo",
 	},
 	{
 		filename: "uyuni_no_server.bad.yml",
